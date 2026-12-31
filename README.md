@@ -45,115 +45,50 @@ The simulation operates on a simple set of rules for each particle at position $
 
 ## 📦 Prerequisites
 
-Before building, ensure you have the following installed:
-
-* **C++ Compiler** (GCC, Clang, or MSVC)
-* **CMake** (version 3.10 or higher)
-* **SFML Library** (Simple and Fast Multimedia Library)
+* A C++20 compiler
+* CMake 3.15 or newer
+* SFML 2.6.x development files (2.6.1 or newer on Windows). SFML 3 uses a different API.
 
 ## 🔨 Building and Running
 
-Since the project uses **CMake**, it is cross-platform. Follow the steps for your specific operating system:
-
-Firstly, clone the repository:
+```bash
+git clone https://github.com/hesenbeyy/SandSim.git
+cd SandSim
 ```
 
-git clone https://github.com/hesenbeyy/SandSim
-
-```
+Run the commands below from the repository root. The CMake project is in `sand_sim/`.
 
 ### 🪟 Windows (Visual Studio)
 
-1. Install [SFML](https://www.sfml-dev.org/download.php) and [CMake](https://cmake.org/download/).
-2. Open a terminal (PowerShell or CMD) in the project folder:
+Install the Desktop development with C++ workload and a matching x64 build of SFML. In PowerShell, replace the example path with the directory containing `SFMLConfig.cmake`.
+
 ```powershell
-# Create build directory
-cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -G "Visual Studio 18 2026"
-
-# Compile
+cmake -S sand_sim -B build -A x64 -DSFML_DIR="C:/SFML-2.6.2/lib/cmake/SFML"
 cmake --build build --config Release
-
+.\build\Release\SandSimulation.exe
 ```
 
+For a shared SFML build, copy the required DLLs from the SFML `bin` directory into `build/Release` before running.
 
-3. Open the generated `.sln` file in **Visual Studio**.
-4. Set the build configuration to **Release** and press **F5** to build and run.
-* *Note: Ensure the SFML `.dll` files are in the same folder as your `.exe`.*
+### 🍎 macOS and 🐧 Linux
 
+Install SFML 2.6.x and the build tools above. If your Ubuntu or Debian release provides SFML 2.6.x, you can use `sudo apt install libsfml-dev cmake g++`.
 
-
-### 🍎 macOS
-
-1. Install Homebrew and SFML:
 ```bash
-brew install sfml cmake
-
-```
-
-
-2. Build the project:
-```bash
-mkdir build && cd build
-cmake ..
-make
-
-```
-
-
-3. Run the executable:
-```bash
-./SandSimulation
-
-```
-
-
-
-### 🐧 Linux (Ubuntu/Debian)
-
-1. Install dependencies:
-```bash
-sudo apt-get install libsfml-dev cmake g++
-
-```
-
-
-2. Build and run:
-```bash
-cmake -S . -B build
+cmake -S sand_sim -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-cd build
-
-./SandSimulation
-
+./build/SandSimulation
 ```
 
-
-
----
-
-## 💡 Troubleshooting
-
-* **SFML Not Found**: If CMake can't find SFML, you may need to set the `SFML_DIR` variable to the path where SFML is installed (e.g., `cmake -DSFML_DIR=/path/to/sfml/lib/cmake/SFML ..`).
-* **Graphics Drivers**: Ensure your OpenGL drivers are up to date, as SFML relies on hardware acceleration for rendering the grid.
-
-
-4. **Run the executable**:
-```bash
-./SandSimulation # Or SandSimulation.exe on Windows
-
-```
-
-
+If CMake cannot locate SFML, add `-DSFML_DIR=/path/to/sfml/lib/cmake/SFML` to the first command.
 
 ---
 
 ## 📝 Project Structure
 
+Inside `sand_sim/`:
+
 * `main.cpp`: Entry point and SFML window loop.
 * `macros.hpp`: Configuration constants (Width, Height, Cell Size) and the `Sand` class definition.
 * `funcs.cpp`: Implementation of drawing logic and cellular automaton rules.
 * `CMakeLists.txt`: Build configuration file.
-
----
-
-Would you like me to help you add more materials, like "water" or "stone," to the simulation logic next?

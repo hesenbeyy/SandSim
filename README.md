@@ -1,6 +1,8 @@
 
 # Falling Sand Simulation
 
+[![CI](https://github.com/hesenbeyy/SandSim/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/hesenbeyy/SandSim/actions/workflows/ci.yml)
+
 A real-time 2D cellular automaton built with **C++** and **SFML**. This project simulates the behavior of sand particles, allowing users to draw, erase, and observe physics-like interactions in a grid-based environment.
 
 
